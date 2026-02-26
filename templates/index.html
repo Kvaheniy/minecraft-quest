@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Блог</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Додати пост</h1>
+
+<form method="POST" action="/add_post" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Заголовок (до 100 символів)">
+    <br><br>
+    <textarea name="text" placeholder="Текст (до 1000 символів)"></textarea>
+    <br><br>
+    <input type="file" name="image">
+    <br><br>
+    <button type="submit">Додати</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p class="error">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<br>
+<a href="/about">Про мене</a>
+
+</body>
+</html>
